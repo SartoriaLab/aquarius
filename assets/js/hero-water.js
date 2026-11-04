@@ -196,12 +196,19 @@
     var onVis = function () { hidden = document.hidden; };
     document.addEventListener("visibilitychange", onVis);
 
+    // pausa o shader quando o hero sai da tela (economiza GPU/bateria)
+    var offscreen = false;
+    var vio = "IntersectionObserver" in window
+      ? new IntersectionObserver(function (es) { offscreen = !es[0].isIntersecting; }, { threshold: 0 })
+      : null;
+    if (vio) vio.observe(mount);
+
     var speed = reduced ? 0.35 : 1.0; // reduced-motion: anima mais devagar (não congela)
     var clock = new THREE.Clock();
     var raf = 0;
     function loop() {
       raf = requestAnimationFrame(loop);
-      if (hidden) return;
+      if (hidden || offscreen) return;
       smooth.lerp(target, 0.045);
       uniforms.uTime.value = clock.getElapsedTime() * speed;
       uniforms.uMouse.value.copy(smooth);
@@ -215,6 +222,7 @@
       function () {
         cancelAnimationFrame(raf);
         ro.disconnect();
+        if (vio) vio.disconnect();
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerout", onLeave);
         document.removeEventListener("visibilitychange", onVis);

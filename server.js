@@ -4,7 +4,8 @@ const path = require("path");
 const root = __dirname;
 const types = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
-  ".webp": "image/png", ".webp": "image/jpeg", ".webp": "image/webp",
+  ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+  ".json": "application/json",
   ".svg": "image/svg+xml", ".ico": "image/x-icon"
 };
 http.createServer((req, res) => {
