@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="landscape"
+  data-composition-variables='[{"id":"linha","type":"string","label":"Linha final","default":"Protótipo de site, pronto para ganhar a cara da Aquarius."},{"id":"cta","type":"string","label":"Chamada final","default":"Vamos colocar no ar?"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #EEF7FB; }
+      #root { position: relative; width: 100%; height: 100%; }
+      #ground { position: absolute; inset: 0; background: #EEF7FB; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.5" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <div id="busca" data-composition-id="busca" data-composition-src="compositions/busca.html"
+        data-start="0" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="celular" data-composition-id="celular" data-composition-src="compositions/celular.html"
+        data-start="8.5" data-duration="33.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="desktop" data-composition-id="desktop" data-composition-src="compositions/desktop.html"
+        data-start="42" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="beneficios" data-composition-id="beneficios" data-composition-src="compositions/beneficios.html"
+        data-start="53" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="final" data-composition-id="final" data-composition-src="compositions/final.html"
+        data-start="62.5" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="vo-l1" class="clip" src="assets/falas/l1.mp3" data-start="0.4" data-duration="7.82" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l2" class="clip" src="assets/falas/l2.mp3" data-start="8.8" data-duration="8.06" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l3" class="clip" src="assets/falas/l3.mp3" data-start="17.2" data-duration="9.17" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l4" class="clip" src="assets/falas/l4.mp3" data-start="26.6" data-duration="5.4" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l5" class="clip" src="assets/falas/l5.mp3" data-start="32.2" data-duration="9.07" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l6" class="clip" src="assets/falas/l6.mp3" data-start="42.3" data-duration="10.25" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l7" class="clip" src="assets/falas/l7.mp3" data-start="53.3" data-duration="8.9" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-l8" class="clip" src="assets/falas/l8.mp3" data-start="62.8" data-duration="4.68" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

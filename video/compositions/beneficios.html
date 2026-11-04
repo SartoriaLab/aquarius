@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #EEF7FB; font-family: Inter, sans-serif; color: #0D2438; overflow: hidden; }
+    .ben { position: absolute; inset: 0; }
+    .ben h2 { position: absolute; left: 150px; top: 370px; width: 860px; font-family: Outfit, sans-serif; font-weight: 700; font-size: 108px; line-height: 1.0; letter-spacing: -3px; }
+    .ben h2 em { font-style: normal; color: #0A6FC2; }
+    .ben-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .ben-line > span { display: block; }
+    .ben-proof { position: absolute; }
+
+    #ben-card { left: 1040px; top: 380px; width: 760px; padding: 34px 40px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 3px rgba(10, 111, 194, 0.85), 0 30px 60px -30px rgba(4, 26, 44, 0.45); }
+    #ben-card .u { display: flex; align-items: center; gap: 14px; font-size: 28px; color: #4D6578; }
+    #ben-card .u img { width: 44px; height: 44px; border-radius: 50%; }
+    #ben-card .t { margin-top: 12px; font-family: Outfit, sans-serif; font-weight: 600; font-size: 40px; line-height: 1.15; text-decoration: underline; text-decoration-color: #0A6FC2; text-underline-offset: 7px; }
+    #ben-card .d { margin-top: 10px; font-size: 28px; line-height: 1.5; color: #4D6578; }
+
+    #ben-shot { left: 1180px; top: 110px; width: 430px; height: 860px; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 14px #041A2C, 0 40px 80px -30px rgba(4, 26, 44, 0.5); }
+    #ben-shot img { width: 430px; height: auto; display: block; }
+
+    #ben-msg { left: 1040px; top: 360px; width: 760px; background: #fff; border-radius: 36px 36px 36px 8px; padding: 36px 44px; font-size: 32px; line-height: 1.5; box-shadow: 0 30px 70px -30px rgba(4, 26, 44, 0.45), 0 0 0 1px #D9E8F0; }
+    #ben-msg b { color: #0A6FC2; }
+    #ben-msg small { display: block; margin-top: 14px; font-size: 28px; color: #6B8496; text-align: right; }
+  </style>
+  <div id="root" data-composition-id="beneficios" data-width="1920" data-height="1080">
+    <div id="ben-1" class="ben clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <h2><span class="ben-line"><span>Encontrada</span></span><span class="ben-line"><span>no <em>Google</em></span></span></h2>
+      <div id="ben-card" class="ben-proof">
+        <div class="u"><img src="assets/logo.webp" alt="">aquariusnatacao.com.br</div>
+        <div class="t">Aquarius Escola de Natação | Natação e Hidroginástica em Taquaritinga</div>
+        <div class="d">Aulas para bebês, crianças, adultos e idosos.</div>
+      </div>
+    </div>
+    <div id="ben-2" class="ben clip" data-start="3.2" data-duration="3.15" data-track-index="1">
+      <h2><span class="ben-line"><span>Menos dúvidas</span></span><span class="ben-line"><span><em>repetidas</em></span></span></h2>
+      <div id="ben-shot" class="ben-proof"><img src="assets/rec/still-turmas.png" alt=""></div>
+    </div>
+    <div id="ben-3" class="ben clip" data-start="6.35" data-duration="3.15" data-track-index="1">
+      <h2><span class="ben-line"><span>Mais aulas</span></span><span class="ben-line"><span>na <em>agenda</em></span></span></h2>
+      <div id="ben-msg" class="ben-proof">Quero agendar <b>Natação para Bebês</b>.<small>chegou pelo site</small></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [["#ben-1", 0, 3.2], ["#ben-2", 3.2, 6.35], ["#ben-3", 6.35, 9.5]].forEach(([id, s, e], i) => {
+      tl.fromTo(`${id} .ben-line > span`, { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.12, ease: "power3.out" }, s + 0.1);
+      tl.fromTo(`${id} .ben-proof`, { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, s + 0.25);
+      if (i < 2) {
+        tl.fromTo(`${id} .ben-line > span`, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in" }, e - 0.25);
+        tl.fromTo(`${id} .ben-proof`, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in" }, e - 0.25);
+      }
+    });
+    tl.fromTo(["#ben-3 .ben-line > span", "#ben-3 .ben-proof"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.15);
+    window.__timelines["beneficios"] = tl;
+  </script>
+</template>

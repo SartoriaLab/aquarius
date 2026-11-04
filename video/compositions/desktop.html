@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #EEF7FB; font-family: Inter, sans-serif; overflow: hidden; }
+    #desk-win {
+      position: absolute; left: 160px; top: 60px; width: 1600px; height: 952px;
+      border-radius: 18px; overflow: hidden; background: #fff;
+      box-shadow: 0 40px 90px -40px rgba(4, 26, 44, 0.55), 0 0 0 1px rgba(13, 36, 56, 0.14);
+    }
+    #desk-bar { height: 52px; background: #DDEBF2; display: flex; align-items: center; gap: 22px; padding: 0 22px; }
+    #desk-dots { display: flex; gap: 10px; }
+    #desk-dots i { width: 14px; height: 14px; border-radius: 50%; background: #B4CBD8; display: block; }
+    #desk-url { flex: 1; max-width: 640px; height: 34px; border-radius: 17px; background: #F6FBFD; display: flex; align-items: center; padding: 0 18px; font-size: 18px; color: #4D6578; }
+    #desk-screen { position: absolute; left: 0; top: 52px; width: 1600px; height: 900px; }
+    #desk-screen video { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; }
+    #desk-seal { position: absolute; left: 1470px; top: 690px; width: 300px; height: 300px; color: #0859A0; z-index: 4; }
+    #desk-seal svg { position: relative; width: 100%; height: 100%; }
+    #desk-seal-bg { position: absolute; inset: 12px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 20px 40px -20px rgba(4,26,44,.5); }
+    #desk-seal-logo { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; }
+  </style>
+  <div id="root" data-composition-id="desktop" data-width="1920" data-height="1080">
+    <div id="desk-win">
+      <div id="desk-bar"><div id="desk-dots"><i></i><i></i><i></i></div><div id="desk-url" data-layout-ignore>aquariusnatacao.com.br</div></div>
+      <div id="desk-screen">
+        <video id="desk-v1" class="clip" src="assets/rec/desktop.mp4" data-start="0" data-duration="3.4" data-media-start="3.1" data-track-index="1" muted playsinline></video>
+        <video id="desk-v2" class="clip" src="assets/rec/desktop.mp4" data-start="3.4" data-duration="4.4" data-media-start="12.4" data-track-index="1" muted playsinline></video>
+        <video id="desk-v3" class="clip" src="assets/rec/desktop.mp4" data-start="7.8" data-duration="3.2" data-media-start="20.8" data-track-index="1" muted playsinline></video>
+      </div>
+    </div>
+    <div id="desk-seal" data-layout-allow-overlap data-layout-ignore>
+      <div id="desk-seal-bg"></div>
+      <img id="desk-seal-logo" src="assets/logo.webp" alt="">
+      <svg viewBox="0 0 120 120">
+        <defs>
+          <path id="desk-arc-top" d="M 60,60 m -45,0 a 45,45 0 0,1 90,0"/>
+          <path id="desk-arc-bot" d="M 60,60 m -43,4 a 43,43 0 0,0 86,0"/>
+        </defs>
+        <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="0.6"/>
+        <text font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="2.4" fill="currentColor"><textPath href="#desk-arc-top" startOffset="50%" text-anchor="middle">PROTÓTIPO</textPath></text>
+        <text font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="1.6" fill="currentColor"><textPath href="#desk-arc-bot" startOffset="50%" text-anchor="middle">PERSONALIZÁVEL</textPath></text>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // recuo: a janela chega maior e assenta (o celular virou o computador)
+    tl.fromTo("#desk-win", { scale: 1.12, y: 40, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0);
+    // carimbo "protótipo" quando a voz diz a palavra
+    tl.fromTo("#desk-seal", { scale: 2.2, rotation: -40, opacity: 0 }, { scale: 1, rotation: -12, opacity: 1, duration: 0.32, ease: "power4.in" }, 4.1);
+    tl.fromTo("#desk-win", { x: 0 }, { x: -6, duration: 0.06, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.42);
+    window.__timelines["desktop"] = tl;
+  </script>
+</template>

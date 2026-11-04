@@ -1,0 +1,9 @@
+# cache/artefatos do HyperFrames (snapshots, checks, histórico local)
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+node_modules/
+# renders intermediários (a entrega fica em apresentacao-aquarius.mp4)
+renders/
+# gravações brutas do Playwright (convertidas para .mp4)
+assets/rec/*.webm

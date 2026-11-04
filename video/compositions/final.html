@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #041A2C; font-family: Inter, sans-serif; color: #fff; overflow: hidden; }
+    #fin-water { position: absolute; left: -192px; bottom: -40px; width: 2304px; height: 300px; }
+    #fin-water path { fill: #0A6FC2; }
+    #fin-water .b { fill: #0859A0; opacity: .7; }
+    #fin-logo { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+    #fin-mark { width: 190px; height: 190px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(92, 200, 240, 0.35); }
+    #fin-word { display: flex; flex-direction: column; }
+    #fin-name { font-family: Outfit, sans-serif; font-weight: 800; font-size: 170px; line-height: 0.95; letter-spacing: -6px; }
+    #fin-tag { margin-top: 30px; font-size: 38px; color: #C9ECFA; letter-spacing: 0.5px; }
+    #fin-rule { position: absolute; left: 760px; top: 560px; width: 400px; height: 3px; background: #FFC93C; transform-origin: 50% 50%; }
+    #fin-sub { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-size: 38px; color: #E6F3FA; }
+    #fin-cta { position: absolute; left: 0; right: 0; top: 700px; text-align: center; }
+    #fin-btn { display: inline-block; background: #25D366; color: #04381C; font-weight: 700; font-size: 38px; padding: 26px 60px; border-radius: 100px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1920" data-height="1080">
+    <svg id="fin-water" viewBox="0 0 1440 300" preserveAspectRatio="none" data-layout-allow-overflow>
+      <path class="b" id="fin-w2" d="M-360 80 C -120 40 120 40 360 80 S 840 120 1080 80 S 1560 40 1800 80 V300 H-360 Z"/>
+      <path id="fin-w1" d="M-360 120 C -120 80 120 80 360 120 S 840 160 1080 120 S 1560 80 1800 120 V300 H-360 Z"/>
+    </svg>
+    <div id="fin-logo">
+      <img id="fin-mark" src="assets/logo.webp" alt="Aquarius">
+      <div id="fin-word"><span id="fin-name">Aquarius</span><span id="fin-tag">Escola de Natação, Taquaritinga</span></div>
+    </div>
+    <div id="fin-rule"></div>
+    <div id="fin-sub" data-var-text="linha">Protótipo de site, pronto para ganhar a cara da Aquarius.</div>
+    <div id="fin-cta"><span id="fin-btn" data-var-text="cta">Vamos colocar no ar?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a água sobe e assenta
+    tl.fromTo("#fin-water", { y: 260 }, { y: 0, duration: 1.0, ease: "power3.out" }, 0);
+    tl.fromTo("#fin-w1", { x: 0 }, { x: -120, duration: 8, ease: "none" }, 0);
+    tl.fromTo("#fin-w2", { x: -60 }, { x: 60, duration: 8, ease: "none" }, 0);
+    // marca: emblema gira para dentro, nome revela da esquerda para a direita
+    tl.fromTo("#fin-mark", { scale: 0.4, rotation: -90, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.4)" }, 0.3);
+    tl.fromTo("#fin-word", { clipPath: "inset(-20% 100% -30% 0%)" }, { clipPath: "inset(-20% 0% -30% 0%)", duration: 1.0, ease: "power2.inOut" }, 0.7);
+    tl.fromTo("#fin-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 1.6);
+    tl.fromTo("#fin-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.9);
+    tl.fromTo("#fin-btn", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 2.5);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

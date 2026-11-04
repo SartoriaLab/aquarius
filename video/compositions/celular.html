@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #EEF7FB; font-family: Inter, sans-serif; color: #0D2438; overflow: hidden; }
+    #cel-phone {
+      position: absolute; left: 250px; top: 52px; width: 466px; height: 976px;
+      border-radius: 66px; background: #041A2C; padding: 18px;
+      box-shadow: 0 40px 80px -30px rgba(4, 26, 44, 0.5), inset 0 0 0 2px #1C3A52;
+    }
+    #cel-screen { position: relative; width: 430px; height: 940px; border-radius: 50px; overflow: hidden; background: #fff; }
+    #cel-screen video, #cel-screen img { position: absolute; left: 0; top: 0; width: 430px; height: 932px; object-fit: cover; }
+    #cel-tap { position: absolute; left: 171px; top: 784px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,0.55); z-index: 4; opacity: 0; }
+
+    .cel-copy { position: absolute; left: 860px; top: 370px; width: 920px; }
+    .cel-copy h2 { font-family: Outfit, sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; letter-spacing: -2.5px; color: #0D2438; }
+    .cel-copy h2 em { font-style: normal; color: #0A6FC2; }
+    .cel-copy p { margin-top: 28px; font-size: 34px; line-height: 1.4; color: #4D6578; max-width: 780px; }
+    .cel-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .cel-line > span { display: block; }
+
+    #cel-bubble {
+      position: absolute; left: 860px; top: 250px; width: 880px;
+      background: #fff; border-radius: 36px 36px 36px 8px; padding: 40px 48px;
+      box-shadow: 0 30px 70px -30px rgba(4, 26, 44, 0.45), 0 0 0 1px #D9E8F0;
+    }
+    #cel-bubble-head { display: flex; align-items: center; gap: 18px; font-size: 28px; color: #4D6578; padding-bottom: 22px; border-bottom: 1px solid #D9E8F0; }
+    #cel-bubble-head b { color: #0D2438; font-weight: 700; }
+    #cel-wa { width: 56px; height: 56px; border-radius: 50%; background: #0D2438; color: #fff; display: grid; place-items: center; }
+    #cel-wa svg { width: 32px; height: 32px; }
+    #cel-bubble-text { margin-top: 24px; font-size: 34px; line-height: 1.5; color: #0D2438; }
+    #cel-bubble-text b { color: #0A6FC2; font-weight: 700; }
+    #cel-bubble-meta { margin-top: 18px; font-size: 28px; color: #6B8496; text-align: right; }
+
+    #cel-night {
+      position: absolute; left: 860px; top: 690px; display: flex; align-items: center; gap: 20px;
+      padding: 22px 34px 22px 28px; border-radius: 100px; background: #041A2C; color: #fff; font-size: 32px; font-weight: 600;
+    }
+    #cel-night i { width: 18px; height: 18px; border-radius: 50%; background: #D1495B; display: block; }
+    #cel-night span { color: #C9ECFA; font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="celular" data-width="1920" data-height="1080">
+    <div id="cel-phone">
+      <div id="cel-screen">
+        <video id="cel-v1" class="clip" src="assets/rec/mobile.mp4" data-start="0" data-duration="8.6" data-media-start="3.0" data-track-index="1" muted playsinline></video>
+        <video id="cel-v2" class="clip" src="assets/rec/mobile.mp4" data-start="8.6" data-duration="9.4" data-media-start="12.0" data-track-index="1" muted playsinline></video>
+        <video id="cel-v3" class="clip" src="assets/rec/mobile.mp4" data-start="18" data-duration="2.6" data-media-start="22.5" data-track-index="1" muted playsinline></video>
+        <video id="cel-v4" class="clip" src="assets/rec/mobile.mp4" data-start="20.6" data-duration="3.2" data-media-start="31.9" data-track-index="1" muted playsinline></video>
+        <video id="cel-v5" class="clip" src="assets/rec/mobile.mp4" data-start="23.8" data-duration="5.8" data-media-start="40.05" data-track-index="1" muted playsinline></video>
+        <img id="cel-fim" class="clip" src="assets/rec/still-mobile-fim.png" alt="" data-start="29.6" data-duration="3.9" data-track-index="1">
+        <div id="cel-tap"></div>
+      </div>
+    </div>
+
+    <div id="cel-t1" class="cel-copy clip" data-start="0" data-duration="8.6" data-track-index="2">
+      <h2><span class="cel-line"><span>Abre rápido,</span></span><span class="cel-line"><span>direto no <em>celular</em></span></span></h2>
+      <p><span class="cel-line"><span>Com a água em movimento e o horário ao vivo.</span></span></p>
+    </div>
+    <div id="cel-t2" class="cel-copy clip" data-start="8.6" data-duration="9.4" data-track-index="2">
+      <h2><span class="cel-line"><span>A turma certa</span></span><span class="cel-line"><span>em um <em>toque</em></span></span></h2>
+      <p><span class="cel-line"><span>Bebê, criança, adolescente, adulto ou 60+.</span></span></p>
+    </div>
+    <div id="cel-t3" class="cel-copy clip" data-start="18" data-duration="5.8" data-track-index="2">
+      <h2><span class="cel-line"><span>Horário e estrutura</span></span><span class="cel-line"><span><em>à vista</em></span></span></h2>
+      <p><span class="cel-line"><span>O dia de hoje em destaque. Fotos que ampliam.</span></span></p>
+    </div>
+    <div id="cel-t4" class="cel-copy clip" data-start="23.8" data-duration="1.8" data-track-index="2">
+      <h2><span class="cel-line"><span>Decidiu?</span></span><span class="cel-line"><span>Um <em>toque</em></span></span></h2>
+    </div>
+    <div id="cel-msg" class="clip" data-start="25.6" data-duration="7.9" data-track-index="3">
+      <div id="cel-bubble">
+        <div id="cel-bubble-head">
+          <span id="cel-wa"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
+          <span>Para <b>Aquarius</b> no WhatsApp</span>
+        </div>
+        <div id="cel-bubble-text">Olá! Vim pelo site da Aquarius e gostaria de agendar uma aula experimental de <b>Natação para Bebês</b>.</div>
+        <div id="cel-bubble-meta">mensagem montada pelo site, 22:47</div>
+      </div>
+      <div id="cel-night"><i></i>Escola fechada <span>e o site atendendo</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // o celular nasce do resultado clicado
+    tl.fromTo("#cel-phone", { y: 120, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+
+    // títulos: linhas sobem por máscara quando a voz chega, saem antes do próximo
+    const blocks = [["#cel-t1", 0.6, 8.6], ["#cel-t2", 8.75, 18], ["#cel-t3", 18.15, 23.8], ["#cel-t4", 23.9, 25.6]];
+    blocks.forEach(([id, start, end]) => {
+      tl.fromTo(`${id} .cel-line > span`, { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.12, ease: "power3.out" }, start);
+      tl.fromTo(`${id} .cel-line > span`, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.in" }, end - 0.3);
+    });
+
+    // toque no botão "Agendar aula para o bebê" (a gravação toca em 41.27 s -> 25.02 s aqui, junto com "toque")
+    tl.fromTo("#cel-tap", { scale: 0.2, opacity: 0.9 }, { scale: 1.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 25.0);
+
+    // a mensagem sai do celular e abre ao lado
+    tl.fromTo("#cel-bubble", { x: -380, y: 300, scale: 0.4, opacity: 0, transformOrigin: "0% 100%" },
+      { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 25.7);
+    // "mesmo de noite, com a escola fechada"
+    tl.fromTo("#cel-night", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 30.4);
+    window.__timelines["celular"] = tl;
+  </script>
+</template>

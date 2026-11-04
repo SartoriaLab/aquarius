@@ -1,0 +1,24 @@
+{
+  "mobile": {
+    "load": 2.96,
+    "hero": 8.47,
+    "turmas": 11.62,
+    "turmas_tabs": 14.47,
+    "turmas_end": 20.82,
+    "local": 25.05,
+    "local_end": 28.53,
+    "gallery": 31.66,
+    "gallery_end": 36.42,
+    "cta": 41.27,
+    "end": 44.87
+  },
+  "desktop": {
+    "load": 3.14,
+    "hero": 9.74,
+    "turmas": 12.5,
+    "turmas_end": 18.26,
+    "filosofia": 24.14,
+    "local": 28.98,
+    "end": 28.98
+  }
+}
